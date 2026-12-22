@@ -1,0 +1,14 @@
+# Supported Python version: 3.11 (Apple Silicon / macOS arm64 tested)
+# Unified runtime dependencies for PhishGuard (URL Phishing + PE Malware Analyzer)
+
+tensorflow==2.22.0
+keras==3.16.0
+numpy==2.4.6
+pandas==3.1.2
+scikit-learn==1.9.1
+joblib==1.6.0
+lief==1.0.0
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
+python-multipart==0.0.34
+pydantic==2.14.4

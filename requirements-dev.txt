@@ -1,0 +1,6 @@
+# Development, evaluation, and test dependencies (install after requirements.txt)
+-r requirements.txt
+
+matplotlib==3.11.2
+httpx==0.29.0
+pytest==9.2.0

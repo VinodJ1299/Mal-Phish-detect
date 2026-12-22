@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malware and Phishing Detection | AI-Powered Threat Detection</title>
+  <link rel="stylesheet" href="/css/style.css?v=20261222c" />
+  <script src="/assets/chart.umd.min.js"></script>
+  <script src="/assets/three.min.js"></script>
+</head>
+
+<body>
+  <!-- WovenLightHero-Inspired Interactive 3D Particle Hero -->
+  <section id="hero-section" class="woven-hero" aria-label="Malware and Phishing Detection Hero">
+    <div id="woven-canvas" class="woven-canvas" aria-hidden="true"></div>
+
+    <nav class="hero-nav">
+      <div class="hero-nav-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <span class="hero-brand-name">Malware and Phishing Detection</span>
+        </div>
+
+        <div class="status-pills">
+          <span id="api-status-pill" class="pill pill-checking">
+            <span class="dot"></span>
+            <span id="api-status-text">Checking API...</span>
+          </span>
+          <span class="pill pill-offline">
+            <span class="dot"></span>
+            Offline Mode (No URL/File Execution)
+          </span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <h1 id="hero-headline" class="hero-title" aria-label="Malware and Phishing Detection">Malware and Phishing<br />Detection</h1>
+      <p class="hero-subtitle">
+        An intelligent cybersecurity platform for detecting phishing URLs and analyzing potentially malicious
+        executable files.
+      </p>
+      <div class="hero-actions">
+        <button type="button" id="hero-url-btn" class="hero-btn hero-btn-primary">
+          Scan a URL
+        </button>
+        <button type="button" id="hero-malware-btn" class="hero-btn">
+          Scan a File
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div id="analyzer-workspace" class="app-shell workspace-with-paths">
+    <!-- Ambient Glow Orbs (AnimatedAIChat-inspired) -->
+    <div class="ambient-orbs" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <!-- Animated Infinity / Flowing SVG Paths Background -->
+    <div class="infinity-paths-bg" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="infGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.32" />
+            <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.16" />
+          </linearGradient>
+          <linearGradient id="infGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.26" />
+            <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.1" />
+          </linearGradient>
+        </defs>
+        <path class="inf-path p1" d="M-120,220 C240,40 480,460 720,240 C960,20 1200,440 1560,220" stroke="url(#infGrad1)" stroke-width="2" />
+        <path class="inf-path p2" d="M-120,340 C260,120 500,560 720,340 C940,120 1180,560 1560,340" stroke="url(#infGrad2)" stroke-width="1.6" />
+        <path class="inf-path p3" d="M-120,480 C280,240 520,680 720,460 C920,240 1160,680 1560,460" stroke="url(#infGrad1)" stroke-width="1.4" />
+        <path class="inf-path p4" d="M-120,620 C260,380 500,820 720,600 C940,380 1180,820 1560,600" stroke="url(#infGrad2)" stroke-width="1.8" />
+        <path class="inf-path p5" d="M-120,760 C240,540 480,940 720,740 C960,540 1200,940 1560,740" stroke="url(#infGrad1)" stroke-width="1.2" />
+      </svg>
+    </div>
+    <!-- Prominent Module Switcher -->
+    <nav class="module-bar" aria-label="Analyzer Modules">
+      <button type="button" class="nav-tab active" data-tab="phishing">Phishing URL Analyzer</button>
+      <button type="button" class="nav-tab" data-tab="malware">File Malware Analyzer</button>
+    </nav>
+
+    <!-- Main Content: Phishing URL Analyzer -->
+    <main id="phishing-section" class="container">
+      <!-- 1. URL Scanner -->
+      <section class="card scanner-card" aria-labelledby="scanner-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="scanner-heading">URL Scanner</h2>
+            <p class="card-desc">
+              Enter a website URL to classify it locally using our trained 1D Convolutional Neural Network.
+              Submitted URLs are <strong>never</strong> opened, fetched, or sent to external services.
+            </p>
+          </div>
+        </div>
+
+        <form id="scan-form" class="scan-form" novalidate>
+          <div class="glow-scanner-box">
+            <div class="glow-scanner-inner">
+              <div class="glow-top-row">
+                <span class="glow-at-badge">@</span>
+                <span class="glow-mode-label">1D CNN · Offline URL Analysis</span>
+              </div>
+              <input
+                type="url"
+                id="url-input"
+                name="url"
+                class="glow-input"
+                placeholder="Enter a URL to scan (e.g. https://example.com/login)..."
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <div class="glow-bottom-row">
+                <div class="sample-urls">
+                  <button type="button" class="sample-chip" data-url="https://www.google.com">google.com</button>
+                  <button type="button" class="sample-chip" data-url="https://www.wikipedia.org">wikipedia.org</button>
+                  <button type="button" class="sample-chip" data-url="http://192.168.1.1/paypal-login/verify-account.html">IP phishing</button>
+                  <button type="button" class="sample-chip" data-url="http://secure-update-appleid.login-verify-session.top/auth">Suspicious domain</button>
+                </div>
+                <button type="submit" id="scan-btn" class="glow-submit-btn" aria-label="Analyze URL" title="Analyze URL">
+                  <span id="scan-btn-text" class="glow-arrow">&uarr;</span>
+                  <span id="scan-spinner" class="spinner hidden" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p id="validation-msg" class="validation-msg hidden" role="alert"></p>
+        </form>
+      </section>
+
+      <!-- 2. Analysis Results (hidden until first scan) -->
+      <section id="result-section" class="card result-card hidden" aria-labelledby="result-heading">
+        <div class="card-header">
+          <h2 id="result-heading">Analysis Results</h2>
+          <span id="result-badge" class="result-badge">--</span>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-summary">
+            <div class="metric-row">
+              <span class="metric-label">Submitted URL</span>
+              <code id="res-url" class="url-code">--</code>
+            </div>
+            <div class="peak-cards-row">
+              <div class="peak-card peak-card-blue">
+                <div class="peak-card-head">
+                  <span class="peak-title">Phishing Score</span>
+                  <span class="peak-live-pill">Live</span>
+                </div>
+                <div class="peak-value-row">
+                  <strong id="res-score" class="peak-value">--</strong>
+                  <span class="peak-caption">Threshold 0.50</span>
+                </div>
+                <svg class="peak-svg" viewBox="0 0 220 72" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="peakBlueFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.45" />
+                      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0" />
+                    </linearGradient>
+                  </defs>
+                  <path id="res-score-area" d="M0,62 C40,56 75,48 110,44 C145,40 180,28 220,24 L220,72 L0,72 Z" fill="url(#peakBlueFill)" />
+                  <path id="res-score-line" d="M0,62 C40,56 75,48 110,44 C145,40 180,28 220,24" fill="none" stroke="#60a5fa" stroke-width="2.5" />
+                </svg>
+              </div>
+
+              <div class="peak-card peak-card-emerald">
+                <div class="peak-card-head">
+                  <span class="peak-title">Model Confidence</span>
+                  <span class="peak-live-pill">1D CNN</span>
+                </div>
+                <div class="peak-value-row">
+                  <strong id="res-confidence" class="peak-value">--</strong>
+                  <span id="res-timestamp" class="peak-caption mono-sm">--</span>
+                </div>
+                <svg class="peak-svg" viewBox="0 0 220 72" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="peakEmeraldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#2ec99a" stop-opacity="0.45" />
+                      <stop offset="100%" stop-color="#2ec99a" stop-opacity="0.0" />
+                    </linearGradient>
+                  </defs>
+                  <path id="res-conf-area" d="M0,64 C40,52 75,42 110,32 C145,22 180,14 220,10 L220,72 L0,72 Z" fill="url(#peakEmeraldFill)" />
+                  <path id="res-conf-line" d="M0,64 C40,52 75,42 110,32 C145,22 180,14 220,10" fill="none" stroke="#2ec99a" stroke-width="2.5" />
+                </svg>
+              </div>
+            </div>
+            <div class="score-bar-wrap">
+              <div class="score-bar-labels">
+                <span>Legitimate (0.0)</span>
+                <span>Threshold (0.5)</span>
+                <span>Phishing (1.0)</span>
+              </div>
+              <div class="score-bar-track">
+                <div id="res-score-bar" class="score-bar-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="characteristics-panel">
+            <h3>Extracted URL Characteristics</h3>
+            <div id="characteristics-grid" class="char-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Overview Dashboard & Chart -->
+      <section class="overview-grid" aria-label="Overview Dashboard">
+        <div class="stats-column">
+          <div class="stat-card">
+            <span class="stat-label">Total URLs Scanned</span>
+            <strong id="stat-total" class="stat-value">0</strong>
+            <span class="stat-sub">Stored locally in SQLite</span>
+          </div>
+          <div class="stat-card stat-danger">
+            <span class="stat-label">Phishing Detections</span>
+            <strong id="stat-phishing" class="stat-value">0</strong>
+            <span id="stat-phishing-pct" class="stat-sub">0.0% of scans</span>
+          </div>
+          <div class="stat-card stat-safe">
+            <span class="stat-label">Legitimate Detections</span>
+            <strong id="stat-legit" class="stat-value">0</strong>
+            <span id="stat-legit-pct" class="stat-sub">0.0% of scans</span>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-header">
+            <h2>Detection Distribution</h2>
+            <span class="badge-muted">Live Session &amp; History</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="detection-chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Scan History -->
+      <section class="card history-card" aria-labelledby="history-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="history-heading">Scan History</h2>
+            <p class="card-desc">Recent URL predictions persisted locally in SQLite.</p>
+          </div>
+          <button type="button" id="clear-history-btn" class="btn-danger-outline">
+            Clear History
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>URL</th>
+                <th>Classification</th>
+                <th>Phishing Score</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody">
+              <tr>
+                <td colspan="5" class="empty-state">No scans recorded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. About Project -->
+      <section class="card about-card" aria-labelledby="about-heading">
+        <div class="card-header">
+          <h2 id="about-heading">About Malware and Phishing Detection</h2>
+          <span class="badge-muted">Offline ML Architecture</span>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-block">
+            <h3>How It Works</h3>
+            <p>
+              Malware and Phishing Detection analyzes the raw character sequence of a URL using a
+              <strong>Character-Level 1D Convolutional Neural Network (1D CNN)</strong>
+              trained on the UCI PhiUSIIL Phishing URL Dataset. Instead of relying on
+              external blacklists or visiting websites, the model inspects structural
+              character patterns locally on your MacBook.
+            </p>
+            <div class="notice-box">
+              <strong>Offline Model vs. Live Threat Intelligence:</strong>
+              Offline ML predictions detect suspicious URL syntax learned from training data
+              and work with zero internet access. They do not check live DNS records, SSL
+              certificates, or real-time threat feeds.
+            </div>
+          </div>
+
+          <div class="about-block">
+            <h3>1D CNN Pipeline</h3>
+            <div class="pipeline-steps">
+              <span>Input URL (max 200 chars)</span>
+              <span>Character TextVectorization</span>
+              <span>Embedding (dim=32)</span>
+              <span>Conv1D (64, k=3, ReLU) + MaxPool1D</span>
+              <span>Conv1D (64, k=3, ReLU) + GlobalMaxPool1D</span>
+              <span>Dense (64, ReLU) + Dropout (0.3)</span>
+              <span>Sigmoid Output (0=Legit, 1=Phishing)</span>
+            </div>
+          </div>
+
+          <div class="about-block">
+            <h3>Model Test Metrics &amp; Tech Stack</h3>
+            <div id="model-metrics-box" class="metrics-list">
+              <p class="muted">Loading model evaluation metrics...</p>
+            </div>
+            <div class="tech-tags">
+              <span>Python 3.11</span>
+              <span>TensorFlow / Keras</span>
+              <span>FastAPI</span>
+              <span>Uvicorn</span>
+              <span>SQLite</span>
+              <span>Chart.js</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Main Content: Malware File Analyzer -->
+    <main id="malware-section" class="container hidden">
+      <!-- 1. File Upload Card -->
+      <section class="card scanner-card" aria-labelledby="malware-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="malware-heading">File Malware Analyzer (ClamAV + PE 1D CNN)</h2>
+            <p class="card-desc">
+              Upload any file (max 50 MB) for local offline ClamAV signature scanning.
+              Valid Windows PE binaries (<code>.exe</code> / <code>.dll</code> detected by content)
+              also receive EMBER v2 1D CNN analysis as an additional advisory signal.
+              Uploaded files are <strong>never</strong> executed.
+            </p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end;">
+            <span id="malware-status-pill" class="pill pill-checking">
+              <span class="dot"></span>
+              <span id="malware-status-text">Checking Scanners...</span>
+            </span>
+            <span id="clamav-status-pill" class="pill pill-checking">
+              <span class="dot"></span>
+              <span id="clamav-status-text">Checking ClamAV...</span>
+            </span>
+          </div>
+        </div>
+
+        <form id="malware-form" class="scan-form" novalidate>
+          <div id="drop-zone" class="drop-zone" tabindex="0" role="button"
+            aria-label="Drop any file here or browse">
+            <input type="file" id="pe-file-input" class="hidden" />
+            <div class="drop-zone-content">
+              <p class="drop-title">Drag &amp; drop any file here</p>
+              <p class="drop-sub">All extensions accepted &bull; Type detected from content &bull; Max size: <strong>50 MB</strong>
+              </p>
+              <button type="button" id="browse-file-btn" class="sample-chip">Browse File</button>
+            </div>
+          </div>
+
+          <div id="selected-file-bar" class="selected-file-bar hidden">
+            <div>
+              <strong id="selected-file-name">--</strong>
+              <span id="selected-file-size" class="muted">--</span>
+            </div>
+            <button type="submit" id="malware-scan-btn" class="btn-primary">
+              <span id="malware-scan-btn-text">Scan File</span>
+              <span id="malware-scan-spinner" class="spinner hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div id="upload-progress-wrap" class="upload-progress-wrap hidden">
+            <div class="score-bar-labels">
+              <span id="upload-progress-label">Uploading...</span>
+              <span id="upload-progress-pct">0%</span>
+            </div>
+            <div class="score-bar-track">
+              <div id="upload-progress-fill" class="score-bar-fill"
+                style="width: 0%; background: linear-gradient(90deg, #00e5ff, #3b82f6);"></div>
+            </div>
+          </div>
+
+          <div id="clamav-setup-banner" class="notice-box hidden" style="margin-bottom: 12px;">
+            <strong id="clamav-setup-title">ClamAV broad scanner unavailable</strong>
+            <span id="clamav-setup-detail">Run <code>./setup_clamav.sh</code> to install ClamAV and download local signatures. The PE 1D CNN remains available for valid Windows PE files.</span>
+          </div>
+
+          <p id="malware-validation-msg" class="validation-msg warning-msg hidden" role="alert"></p>
+        </form>
+      </section>
+
+      <!-- 2. File Analysis Results -->
+      <section id="malware-result-section" class="card result-card hidden" aria-labelledby="malware-result-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="malware-result-heading">File Scan Results</h2>
+            <p id="mal-res-method" class="card-desc">--</p>
+          </div>
+          <div class="result-actions">
+            <span id="mal-result-badge" class="result-badge">--</span>
+            <button type="button" id="download-report-btn" class="sample-chip">Download JSON Report</button>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-summary">
+            <div class="metric-row">
+              <span class="metric-label">File Name &amp; SHA-256</span>
+              <code id="mal-res-file" class="url-code">--</code>
+              <code id="mal-res-sha256" class="url-code" style="margin-top: 6px; font-size: 0.78rem;">--</code>
+            </div>
+
+            <div class="peak-cards-row">
+              <div class="peak-card peak-card-emerald">
+                <div class="peak-card-head">
+                  <span class="peak-title">ClamAV Broad Scan</span>
+                  <span id="clam-res-pill" class="peak-live-pill">Offline</span>
+                </div>
+                <div class="peak-value-row">
+                  <strong id="clam-res-verdict" class="peak-value" style="font-size: 1.15rem;">--</strong>
+                  <span id="clam-res-completed" class="peak-caption">--</span>
+                </div>
+                <p id="clam-res-detail" class="muted" style="font-size: 0.8rem; margin-top: 8px;">--</p>
+              </div>
+
+              <div class="peak-card peak-card-blue">
+                <div class="peak-card-head">
+                  <span class="peak-title">Detected File Type</span>
+                  <span id="file-mismatch-pill" class="peak-live-pill">Magic Bytes</span>
+                </div>
+                <div class="peak-value-row">
+                  <strong id="mal-res-size-type" class="peak-value" style="font-size: 1.05rem;">--</strong>
+                  <span id="mal-res-mime" class="peak-caption mono-sm">--</span>
+                </div>
+                <p id="file-type-note" class="muted" style="font-size: 0.8rem; margin-top: 8px;">Type determined from content, not extension.</p>
+              </div>
+            </div>
+
+            <div id="pe-score-panel" class="hidden" style="margin-top: 14px;">
+              <div class="metric-row">
+                <span class="metric-label">EMBER v2 + 1D CNN PE Advisory Score</span>
+                <div style="display: flex; align-items: baseline; gap: 12px;">
+                  <strong id="mal-res-prob" style="font-size: 1.25rem;">--</strong>
+                  <span class="muted">Threshold <span id="mal-res-threshold">0.50</span> &bull; Uncalibrated</span>
+                </div>
+              </div>
+              <div class="score-bar-wrap">
+                <div class="score-bar-labels">
+                  <span>Benign (0.0)</span>
+                  <span>Threshold (0.5)</span>
+                  <span>Malicious (1.0)</span>
+                </div>
+                <div class="score-bar-track">
+                  <div id="mal-res-prob-bar" class="score-bar-fill" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <p id="pe-error-note" class="validation-msg warning-msg hidden" style="margin-top: 10px;"></p>
+
+            <p class="muted" style="font-size: 0.78rem; margin-top: 10px;">
+              Notice: No scanner detects every threat. &ldquo;No known threat found&rdquo; does not prove a file is safe.
+            </p>
+          </div>
+
+          <div id="pe-metadata-panel" class="characteristics-panel">
+            <h3 id="details-panel-heading">Scan &amp; File Details</h3>
+            <div id="pe-metadata-grid" class="char-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. File Scan History -->
+      <section class="card history-card" aria-labelledby="malware-history-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="malware-history-heading">File Scan History</h2>
+            <p class="card-desc">
+              Total: <strong id="mal-stat-total">0</strong> &bull;
+              Threat detected: <strong id="mal-stat-malicious" style="color: #f87171;">0</strong> &bull;
+              No known threat: <strong id="mal-stat-benign" style="color: var(--safe);">0</strong> &bull;
+              Inconclusive / Unavailable: <strong id="mal-stat-inconclusive" style="color: #fbbf24;">0</strong>
+              (Metadata only; file contents are never stored.)
+            </p>
+          </div>
+          <button type="button" id="clear-malware-history-btn" class="btn-danger-outline">
+            Clear History
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>File Name</th>
+                <th>Detected Type</th>
+                <th>SHA-256</th>
+                <th>Verdict</th>
+                <th>ClamAV</th>
+                <th>PE CNN</th>
+                <th>Scan Date</th>
+              </tr>
+            </thead>
+            <tbody id="malware-history-tbody">
+              <tr>
+                <td colspan="8" class="empty-state">No files scanned yet. Upload a file above to begin.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Malware Model Info -->
+      <section class="card about-card" aria-labelledby="malware-about-heading">
+        <div class="card-header">
+          <h2 id="malware-about-heading">EMBER v2 + 1D CNN Model Info</h2>
+          <span class="badge-muted">Static PE Analysis</span>
+        </div>
+        <div id="malware-model-info-box" class="metrics-list">
+          <p class="muted">Loading malware model info...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/app.js?v=20261222c"></script>
+</body>
+
+</html>

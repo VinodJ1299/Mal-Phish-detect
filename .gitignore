@@ -1,0 +1,41 @@
+# Python virtual environments
+.venv/
+venv/
+malware_detection/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# URL datasets
+backend/data/*.csv
+backend/data/*.zip
+
+# Malware datasets & generated arrays
+malware_detection/dataset/ember_dataset_*.tar.bz2
+malware_detection/dataset/ember2018/
+malware_detection/dataset/processed/
+malware_detection/dataset/*.npy
+malware_detection/dataset/*.jsonl
+
+# Trained models & generated artifacts
+*.keras
+*.joblib
+backend/models/*.json
+malware_detection/models/*.json
+
+# Evaluation outputs
+malware_detection/evaluation/*.png
+malware_detection/evaluation/*.npy
+malware_detection/evaluation/*.json
+malware_detection/evaluation/plots/
+
+# SQLite database
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# macOS / IDE
+.DS_Store
+.vscode/
+.idea/
